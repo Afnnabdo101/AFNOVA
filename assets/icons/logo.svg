@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="logo-title logo-desc" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <title id="logo-title">AFNOVA logo</title>
+  <desc id="logo-desc">Three skewed rounded bars in orange, purple, and cyan, matching the AFNOVA favicon.</desc>
+  <rect width="24" height="24" rx="6" fill="#080F26"/>
+  <g transform="translate(6.75 5.25) skewX(-12) scale(.375)">
+    <rect x="0" y="15" width="7" height="20" rx="3" fill="#FF9B45"/>
+    <rect x="11" y="0" width="7" height="35" rx="3" fill="#AD8BFF"/>
+    <rect x="22" y="8" width="7" height="27" rx="3" fill="#5EE4FF"/>
+  </g>
+</svg>

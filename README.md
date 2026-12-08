@@ -1,109 +1,142 @@
 <div align="center">
 
-# AFNOVA ⚡
+<a href="https://afnnabdo101.github.io/AFNOVA/">
+  <img src="./assets/afnova-banner.gif" width="1100" alt="AFNOVA — ملفاتك في حركة؛ غلاف متحرك لنموذج الواجهة" />
+</a>
 
-### Send. Fast. Simple.
+# AFNOVA
 
-**تطبيق Android لنقل الملفات والمجلدات بين أجهزة بعيدة عبر الإنترنت، بتجربة حية توضّح مسار البيانات لحظة بلحظة.**
+### من جهازك، إلى وجهتها.
 
-[![Status](https://img.shields.io/badge/status-prototype-20E3B2?style=flat-square)](./docs/ROADMAP.md)
-[![Platform](https://img.shields.io/badge/platform-Android-19C3FF?style=flat-square)](./docs/PRODUCT_SPEC.md)
-[![UI](https://img.shields.io/badge/UI-interactive-7C5CFF?style=flat-square)](./prototype/)
+نموذج عربي تفاعلي يوضح رحلة الملف، من الاختيار إلى القبول والتقدم والاكتمال.
 
-[افتح النموذج التفاعلي](https://afnnabdo101.github.io/AFNOVA/) · [خارطة التطوير](./docs/ROADMAP.md) · [قائمة المهام](./TODO.md)
+[![الحالة: نموذج واجهة](https://img.shields.io/badge/STATUS-UI_PROTOTYPE-D0FF63?style=flat-square&labelColor=080F26)](./docs/ROADMAP.md)
+[![واجهة عربية RTL](https://img.shields.io/badge/UI-ARABIC_RTL-5EE4FF?style=flat-square&labelColor=080F26)](./prototype/)
+[![حركة وتفاعل](https://img.shields.io/badge/EXPERIENCE-INTERACTIVE-AD8BFF?style=flat-square&labelColor=080F26)](https://afnnabdo101.github.io/AFNOVA/)
+[![منصة Android مخططة](https://img.shields.io/badge/ANDROID-PLANNED-FF9B45?style=flat-square&labelColor=080F26)](./app/)
+
+<a href="https://afnnabdo101.github.io/AFNOVA/"><img src="./assets/buttons/demo.svg" width="220" alt="جرّب الواجهة التفاعلية" /></a>
+&nbsp;
+<a href="./docs/ROADMAP.md"><img src="./assets/buttons/roadmap.svg" width="220" alt="افتح خارطة التطوير" /></a>
+
+[المزايا](#features) · [الواجهة](#preview) · [التشغيل](#run) · [الهوية](#identity) · [البنية التقنية](#architecture)
 
 </div>
 
-![AFNOVA animated data flow](./assets/afnova-data-flow.svg)
+> [!IMPORTANT]
+> النسخة الحالية **تحاكي النقل فقط**. لا ترفع الملفات ولا ترسلها، ولا تنشئ اتصال WebRTC. الأجهزة والقبول والسرعة تجريبية؛ تطبيق أندرويد والنقل الحقيقي ضمن مراحل التطوير القادمة.
 
-> **الحالة الحالية:** Prototype / Idea stage. يحتوي المستودع الآن على نموذج واجهة حي وتفاعلي يشرح تجربة النقل، بينما تنفيذ WebRTC والنقل الحقيقي سيضاف على مراحل.
+<a id="features"></a>
 
-## الفكرة
+## <img src="./assets/icons/motion.svg" width="26" alt="" /> حركة توضّح كل خطوة
 
-AFNOVA يحول عملية نقل الملفات إلى مسار واضح: **اختر الملف → اختر الشخص → اقبل → أرسل**. الهدف هو إرسال ملف أو مجلد بين جهازَي Android عبر الإنترنت، حتى عندما لا يستخدم الجهازان شبكة Wi‑Fi نفسها.
+اختر ملفًا بالنقر أو السحب والإفلات، وحدّد وجهة تجريبية، ثم جرّب القبول أو الرفض. تبدأ الحزم والمدارات بالحركة بعد القبول، وتتوقف عند الإيقاف المؤقت. يمكنك المتابعة من نفس النقطة أو الإلغاء أو إعادة الضبط.
 
-المستودع ليس مجرد وثيقة فكرة. يحتوي على نموذج واجهة داخل [`prototype/`](./prototype/) فيه بطاقات أجهزة، خطوط بيانات متحركة، جزيئات ضوئية، حلقة تقدم، وسيناريوهات تفاعلية لحالات النقل.
+يظهر التقدم والحجم والوقت مع سجل للنشاط وتنبيهات للحالات. تتجاوب الواجهة مع الجوال والكمبيوتر، وتدعم لوحة المفاتيح وتفضيل تقليل الحركة. الملف يبقى على جهازك خلال التجربة.
 
-## Live UI prototype
+[![مسار محاكاة الملف المتحرك](./assets/afnova-data-flow.gif)](https://afnnabdo101.github.io/AFNOVA/)
 
-شغّل النموذج محليًا من داخل مجلد `prototype`:
+اضغط الرسم أو زر **جرّب الواجهة** للتفاعل الفعلي مع النموذج. الصور المتحركة داخل README للعرض فقط؛ لا تشغّل أزرار التطبيق. [نسخة ثابتة من الرسم](./assets/afnova-data-flow-static.png).
 
-```bash
-cd prototype
-python3 -m http.server 3000
-```
+<a id="preview"></a>
 
-ثم افتح `http://localhost:3000`.
+## <img src="./assets/icons/devices.svg" width="26" alt="" /> الواجهة على الكمبيوتر والجوال
 
-جرّب اختيار ملف، والضغط على **بدء المحاكاة**، ثم اختيار قبول أو رفض الطلب التجريبي. يمكنك الإيقاف والمتابعة والإلغاء وإعادة الضبط. لا يتم رفع الملف أو إرساله؛ الأجهزة والسرعة والقبول كلها محاكاة.
-
-## تنظيم الواجهة
-
-اختصرت التجربة إلى مسارين واضحين بدل ازدحام اللوحات: **إرسال** لاختيار الملف والمستلم، و**النشاط** لمتابعة رحلة الملف. في الوسط تظهر رسومات المدار ومسار الحزم المتحركة بين هاتف المرسل والمستلم.
-
-## ما الذي يتحرك ويتفاعل؟
-
-- خطوط وجزيئات تمثل انتقال البيانات بين هاتف المرسل وجهاز المستقبل.
-- بطاقات الأجهزة تتوهج عند الاتصال وتعرض حالة كل طرف.
-- حلقة تقدم تتغير من صفر إلى مئة بالمئة مع السرعة والحجم والوقت.
-- زر النقل يمر بحالات الاتصال، انتظار القبول، النقل، الإيقاف المؤقت، والاكتمال.
-- منطقة اختيار الملف تقبل الاختيار والسحب والإفلات وتحدث اسم الملف وحجمه.
-- التصميم يستجيب للجوال والكمبيوتر ويحترم إعداد `prefers-reduced-motion`.
-
-## المسار التقني المخطط
-
-```mermaid
-flowchart LR
-    A[Android sender] --> B[AFNOVA session]
-    B --> C{Receiver approval}
-    C -->|Accept| D[P2P WebRTC transfer]
-    C -->|Reject| E[Transfer cancelled]
-    D --> F[Progress + resume]
-    F --> G[Android receiver]
-    B -. fallback .-> H[Signaling / STUN / TURN]
-```
-
-## الهوية البصرية
-
-الهوية الحالية مبنية على كحلي `#080F26`. البرتقالي `#FF9B45` لأزرار البدء، والبنفسجي `#AD8BFF` للملف والوجهة، والسماوي `#5EE4FF` للاختيار ومسار النقل، والفسفوري `#D0FF63` للقبول والتقدم والاكتمال. ترتبط حركة الحزم بحالة المحاكاة، وتتوقف عند الإيقاف المؤقت. يتوفر زر لإيقاف الحركات الزخرفية ويحترم التصميم إعداد `prefers-reduced-motion`.
-
-![واجهة AFNOVA الجديدة على الكمبيوتر](./assets/afnova-desktop.png)
+[![واجهة AFNOVA على الكمبيوتر](./assets/afnova-desktop.png)](https://afnnabdo101.github.io/AFNOVA/)
 
 <details>
-<summary>واجهة الجوال</summary>
+<summary>افتح معاينة الجوال</summary>
 
-![واجهة AFNOVA الجديدة على الجوال](./assets/afnova-mobile.png)
+[![واجهة AFNOVA على الجوال](./assets/afnova-mobile.png)](https://afnnabdo101.github.io/AFNOVA/)
 
 </details>
 
-## بنية المستودع
+<a id="identity"></a>
+
+## <img src="./assets/icons/palette.svg" width="26" alt="" /> هوية واحدة للمشروع
+
+![ألوان AFNOVA المطابقة للواجهة](./assets/afnova-palette.svg)
+
+الكحلي `#080F26` للخلفية، والبرتقالي `#FF9B45` للبدء، والبنفسجي `#AD8BFF` للملف والوجهة، والسماوي `#5EE4FF` للاختيار والمسار، والفسفوري `#D0FF63` للقبول والتقدم والاكتمال. تستخدم الرسومات والأيقونات والشارات نفس الألوان.
+
+<p>
+  <img src="./assets/icons/logo.svg" width="40" alt="شعار AFNOVA" />
+  <img src="./assets/icons/send.svg" width="40" alt="إرسال" />
+  <img src="./assets/icons/file.svg" width="40" alt="ملف" />
+  <img src="./assets/icons/devices.svg" width="40" alt="أجهزة" />
+  <img src="./assets/icons/motion.svg" width="40" alt="حركة" />
+  <img src="./assets/icons/activity.svg" width="40" alt="نشاط" />
+  <img src="./assets/icons/code.svg" width="40" alt="كود" />
+  <img src="./assets/icons/roadmap.svg" width="40" alt="خارطة تطوير" />
+  <img src="./assets/icons/palette.svg" width="40" alt="ألوان" />
+</p>
+
+[ملفات الأيقونات القابلة للتعديل](./assets/icons/) · [قواعد التصميم والحركة](./docs/UI_DIRECTION.md) · [غلاف ثابت دون حركة](./assets/afnova-banner-static.png)
+
+<a id="run"></a>
+
+## <img src="./assets/icons/code.svg" width="26" alt="" /> تشغيل النموذج محليًا
+
+```bash
+git clone https://github.com/Afnnabdo101/AFNOVA.git
+cd AFNOVA
+python3 -m http.server 3000 --directory prototype
+```
+
+افتح `http://localhost:3000`. اضغط **بدء المحاكاة**، ثم اختر القبول أو الرفض في بطاقة الرحلة. **مسح السجل** يمسح النشاط فقط؛ **إعادة الضبط** تنظّف مؤقتات الجلسة وتعيد التقدم إلى الصفر مع الحفاظ على الملف والوجهة.
+
+<details>
+<summary>اختبارات الانحدار</summary>
+
+مع استمرار الخادم، ثبّت Playwright وجهّز Chromium ثم شغّل:
+
+```bash
+python3 -m pip install playwright
+python3 tests/test_prototype.py --url http://127.0.0.1:3000
+```
+
+يمكن تحديد المتصفح باستخدام `--chromium /path/to/chromium`. تغطي الاختبارات حالات القبول والرفض والإيقاف والمتابعة والإلغاء وإعادة الضبط، وتنظيف المؤقتات، وأسماء الملفات الطويلة، ولوحة المفاتيح، وشاشات الجوال، وعدم رفع الملفات. [تفاصيل التشغيل](./prototype/README.md).
+
+</details>
+
+<a id="architecture"></a>
+
+## <img src="./assets/icons/roadmap.svg" width="26" alt="" /> من النموذج إلى التطبيق الحقيقي
+
+الهدف التالي تطبيق Android باستخدام Flutter وDart، مع WebRTC لنقل الملفات. ينسّق خادم الإشارة الجلسات، وتساعد STUN/TURN على الاتصال عند الحاجة. الرسم التالي **خطة تقنية، وليس تنفيذًا موجودًا**.
+
+![البنية التقنية المخططة لـ AFNOVA](./assets/afnova-architecture.gif)
+
+[نسخة ثابتة من البنية](./assets/afnova-architecture-static.png) · [المواصفات](./docs/PRODUCT_SPEC.md) · [خارطة التطوير](./docs/ROADMAP.md) · [المهام](./TODO.md)
+
+<details>
+<summary>بنية ملفات المستودع</summary>
 
 ```text
 AFNOVA/
-├── README.md                         # العرض البصري والفكرة وطريقة التشغيل
-├── TODO.md                           # المهام القادمة
-├── CHANGELOG.md                      # سجل التغييرات
-├── docs/                             # مواصفات المنتج وخارطة التطوير
-├── assets/                           # رسومات ولقطات الواجهة
-├── prototype/                        # نموذج UI تفاعلي بواجهتين مختصرتين
-│   ├── index.html
-│   ├── styles.css
-│   └── app.js
-├── app/                              # مكان تطبيق Flutter لاحقًا
-└── server/                           # مكان Signaling Server لاحقًا
+├── prototype/       # واجهة HTML/CSS/JS ومحاكاة فقط
+├── assets/          # غلاف ورسومات GIF/SVG ولقطات وأيقونات
+│   ├── icons/      # أيقونات مستقلة بنفس الهوية
+│   └── buttons/    # صور أزرار روابط README
+├── scripts/        # إعادة إنتاج الرسومات المتحركة
+├── tests/          # اختبارات الانحدار
+├── docs/           # المواصفات والهوية وخارطة التطوير
+├── app/            # مكان تطبيق Flutter المخطط
+└── server/         # مكان خادم الإشارة المخطط
 ```
 
-## خارطة التطوير
+</details>
 
-1. **إثبات الواجهة:** النموذج التفاعلي الحالي يوضح تجربة النقل والحالات البصرية.
-2. **النقل الحقيقي:** إنشاء Flutter وربط جهازين وإرسال ملف واحد مع قبول ورفض.
-3. **الاعتمادية:** ملفات متعددة، مجلدات، سرعة، تقدم، واستكمال بعد الانقطاع.
-4. **الإرسال الجماعي:** متابعة حالة أكثر من مستلم.
+## <img src="./assets/icons/file.svg" width="26" alt="" /> تعديل الرسومات والمساهمة
 
-## التقنية المخططة
+الأصول محفوظة داخل المستودع، ولا تعتمد على خدمة رسوم خارجية. عدّل ملفات SVG المصدرية ثم أعد توليد GIF باستخدام [سكربت الرسومات](./scripts/render_readme_assets.py). تتوفر نسخ ثابتة لمن يفضّل العرض دون حركة. [دليل الأصول](./assets/README.md).
 
-Flutter وDart لتطبيق Android، WebRTC وP2P للنقل المباشر، Signaling Server مع STUN/TURN عند الحاجة، وGitHub لإدارة التطوير.
+عند إضافة ميزة، حدّث التوثيق والمهام وسجل التغييرات، وأرفق دليلًا على عملها. لا تحوّل حالة ميزة مخططة إلى مكتملة قبل تنفيذها واختبارها.
 
-## المساهمة
+<div align="center">
 
-كل مرحلة تضاف على حدة وتوثق في `CHANGELOG.md`. عند إضافة ميزة جديدة، حدّث README و`TODO.md` وأرفق لقطة أو رسمًا يوضح أثرها على تجربة المستخدم.
+[![AFNOVA — ملفاتك في حركة](https://img.shields.io/badge/AFNOVA-FILES_IN_MOTION-AD8BFF?style=flat-square&labelColor=080F26)](https://afnnabdo101.github.io/AFNOVA/)
+
+[سجل التغييرات](./CHANGELOG.md) · [المستودع](https://github.com/Afnnabdo101/AFNOVA)
+
+</div>

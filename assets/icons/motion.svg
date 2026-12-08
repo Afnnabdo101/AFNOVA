@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="motion-title motion-desc" fill="none" stroke="#AD8BFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <title id="motion-title">Motion</title>
+  <desc id="motion-desc">A forward arrow with trailing lines and a softly pulsing cyan accent.</desc>
+  <style>@media (prefers-reduced-motion: reduce) { .animated { display: none; } }</style>
+  <path d="M9 12h12m-5-5 5 5-5 5M3 7h6M2 12h3m-2 5h6"/>
+  <circle cx="8" cy="12" r=".9" fill="#5EE4FF" stroke="none"/>
+  <circle class="animated" cx="8" cy="12" r="2.3" stroke="#5EE4FF" opacity=".25">
+    <animate attributeName="opacity" values=".15;.55;.15" dur="3s" repeatCount="indefinite"/>
+  </circle>
+</svg>

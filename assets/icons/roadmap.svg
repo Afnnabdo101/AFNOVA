@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="roadmap-title roadmap-desc" fill="none" stroke="#5EE4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <title id="roadmap-title">Roadmap</title>
+  <desc id="roadmap-desc">A winding route from a starting point to an orange destination flag.</desc>
+  <circle cx="5" cy="19" r="2"/>
+  <path d="M7 19h9a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7"/>
+  <path d="M15 10V3l6 2-6 2" stroke="#FF9B45"/>
+</svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="activity-title activity-desc" fill="none" stroke="#D0FF63" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <title id="activity-title">Activity</title>
+  <desc id="activity-desc">A continuous activity waveform with a high peak and low trough.</desc>
+  <path d="M2 12h4l3-8 5 16 3-8h5"/>
+</svg>

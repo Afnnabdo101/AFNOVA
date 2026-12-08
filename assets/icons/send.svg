@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="send-title send-desc" fill="none" stroke="#FF9B45" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+  <title id="send-title">Send</title>
+  <desc id="send-desc">A paper plane pointing upward and to the right.</desc>
+  <path d="m21 3-6 18-4-8-8-4 18-6ZM11 13 21 3"/>
+</svg>
