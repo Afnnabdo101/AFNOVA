@@ -1,129 +1,62 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#081A2E" />
-    <title>AFNOVA — Send. Fast. Simple.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body>
-    <div class="ambient ambient-one"></div>
-    <div class="ambient ambient-two"></div>
-    <div class="app-shell">
-      <header class="topbar">
-        <a class="brand" href="#top" aria-label="AFNOVA home">
-          <span class="brand-mark"><span></span><span></span><span></span></span>
-          <span class="brand-name">AFNOVA</span>
-          <span class="brand-tag">BETA</span>
-        </a>
-        <nav class="nav-links" aria-label="التنقل الرئيسي">
-          <a class="active" href="#transfer">النقل</a>
-          <a href="#devices">الأجهزة</a>
-          <a href="#activity">النشاط</a>
-        </nav>
-        <div class="top-actions">
-          <button class="icon-button" id="soundToggle" aria-label="تفعيل أصوات الواجهة" aria-pressed="false">◖</button>
-          <button class="profile-button" aria-label="الملف الشخصي"><span class="avatar">ف</span><span class="online-dot"></span></button>
-        </div>
-      </header>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#13151b" />
+  <title>AFNOVA — Send. Fast. Simple.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="grain"></div><div class="blob blob-coral"></div><div class="blob blob-violet"></div>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="#send"><span class="brand-symbol"><i></i><i></i><i></i></span><b>AFNOVA</b><em>BETA</em></a>
+      <nav><a class="active" href="#send">إرسال</a><a href="#activity">النشاط</a></nav>
+      <div class="top-tools"><span class="connection"><i></i> متصل</span><button class="avatar">ف</button></div>
+    </header>
 
-      <main id="top">
-        <section class="hero-copy" id="transfer">
-          <div>
-            <p class="eyebrow"><span class="eyebrow-dot"></span> اتصال مباشر عبر الإنترنت</p>
-            <h1>أرسلها بسرعة.<br /><span>بدون تعقيد.</span></h1>
-            <p class="hero-text">شارك الملفات والمجلدات بين أجهزتك، حتى لو كانت المسافة بعيدة. اختر، وافق، وانقل.</p>
+    <main>
+      <section class="intro" id="send">
+        <div><p class="eyebrow"><span></span> نقل مباشر · بدون رفع</p><h1>انقلها،<br /><strong>لا ترفعها.</strong></h1><p class="intro-copy">ملفاتك تنتقل من جهاز إلى جهاز. بسرعة، بوضوح، وبحركة تفهمها من أول نظرة.</p></div>
+        <div class="intro-note"><span class="spark">✦</span><span>جلسة آمنة<br /><b>AF-2048</b></span></div>
+      </section>
+
+      <section class="dashboard">
+        <article class="send-card card">
+          <div class="card-head"><div><span class="step">01 / الإرسال</span><h2>ماذا سترسلين؟</h2></div><span class="mini-status">جاهز</span></div>
+          <div class="dropzone" id="dropzone" tabindex="0" role="button"><input id="fileInput" type="file" hidden /><div class="upload-orb"><span>↑</span><i></i></div><div><strong id="dropTitle">اسحبي الملف هنا</strong><small id="dropSub">أو اضغطي لاختيار ملف من جهازك</small></div><button class="text-action" id="chooseFile">اختيار</button></div>
+          <div class="file-line"><span class="file-badge">ZIP</span><div><b id="fileName">مشروع AFNOVA.zip</b><small id="fileMeta">248 MB · جاهز للإرسال</small></div><span class="ready-dot">●</span></div>
+          <div class="recipient-head"><span class="step">02 / المستلم</span><button id="addRecipient">+ إضافة</button></div>
+          <div class="recipient"><span class="person-avatar">أ</span><div><b>أحمد</b><small>Android · متصل الآن</small></div><span class="recipient-check">✓</span></div>
+          <button class="send-button" id="startTransfer"><span class="send-arrow">↗</span><span>بدء النقل</span><kbd>⏎</kbd></button>
+        </article>
+
+        <article class="motion-card card" id="activity">
+          <div class="card-head"><div><span class="step">03 / الحركة</span><h2>رحلة الملف</h2></div><span class="live"><i></i> LIVE</span></div>
+          <div class="transfer-visual" id="transferVisual">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+            <div class="node node-sender"><span class="node-icon">↗</span><b>هاتفك</b><small>المرسل</small></div>
+            <div class="node node-receiver"><span class="node-icon">↓</span><b>أحمد</b><small>المستلم</small></div>
+            <div class="data-core"><span class="core-file">ZIP</span><i class="core-ring"></i></div>
+            <div class="packet packet-one">•</div><div class="packet packet-two">•</div><div class="packet packet-three">•</div><div class="packet packet-four">•</div>
+            <span class="visual-label label-start">إرسال</span><span class="visual-label label-end">استقبال</span>
           </div>
-          <div class="session-status"><span class="status-pulse"></span><span id="sessionLabel">الجلسة جاهزة</span><small>AF-2048</small></div>
-        </section>
+          <div class="status-row"><span class="status-light" id="statusLight"></span><b id="transferState">في انتظار البدء</b><em id="stateTag">جاهز</em></div>
+          <div class="progress-line"><div id="progressLine"></div></div>
+          <div class="metrics"><div><small>التقدم</small><b id="progressValue">0%</b></div><div><small>السرعة</small><b id="speedValue">—</b></div><div><small>الوقت</small><b id="timeValue">—</b></div></div>
+          <p class="secure-note"><span>⌑</span> مشفّر · لا يبدأ النقل قبل موافقة المستلم</p>
+        </article>
+      </section>
 
-        <section class="workspace-grid">
-          <div class="main-column">
-            <article class="panel file-panel">
-              <div class="panel-heading">
-                <div><span class="section-kicker">01 / المحتوى</span><h2>ماذا تريد أن ترسل؟</h2></div>
-                <button class="ghost-button" id="clearFile">مسح</button>
-              </div>
-              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="اختيار ملف أو مجلد">
-                <input id="fileInput" type="file" hidden />
-                <div class="drop-icon"><span>↑</span></div>
-                <div class="drop-copy"><strong id="dropTitle">اسحب الملف هنا</strong><span id="dropSubtitle">أو اختر من جهازك · يدعم الملفات والمجلدات</span></div>
-                <button class="primary-button compact" id="chooseFile">اختيار ملف</button>
-              </div>
-              <div class="file-preview" id="filePreview">
-                <div class="file-type pdf-type">PDF</div>
-                <div class="file-details"><strong id="fileName">محاضرة التصميم.pdf</strong><span id="fileMeta">248 MB · جاهز للإرسال</span></div>
-                <div class="file-ready"><span></span> جاهز</div>
-              </div>
-            </article>
-
-            <article class="panel route-panel" id="devices">
-              <div class="panel-heading route-heading">
-                <div><span class="section-kicker">02 / المسار</span><h2>إلى من سترسل؟</h2></div>
-                <button class="outline-button" id="addRecipient">+ مستلم آخر</button>
-              </div>
-              <div class="transfer-stage" id="transferStage">
-                <div class="device-card sender-card">
-                  <div class="device-top"><span class="device-label">المرسل</span><span class="device-signal">● متصل</span></div>
-                  <div class="device-visual phone-visual"><div class="phone-screen"><span class="screen-notch"></span><span class="screen-orbit"></span><span class="screen-file">↗</span></div></div>
-                  <strong>هاتف فاطمة</strong><small>Android · هذا الجهاز</small>
-                </div>
-
-                <div class="data-lane" aria-label="مسار البيانات">
-                  <div class="lane-label"><span id="laneStatus">جاهز للإرسال</span><span id="lanePercent">0%</span></div>
-                  <div class="lane-visual">
-                    <span class="lane-line line-a"></span><span class="lane-line line-b"></span><span class="lane-line line-c"></span>
-                    <span class="data-particle p1"></span><span class="data-particle p2"></span><span class="data-particle p3"></span><span class="data-particle p4"></span>
-                    <span class="lane-core"></span>
-                  </div>
-                  <div class="lane-caption"><span>اتصال مشفّر</span><span id="connectionCaption">P2P / تلقائي</span></div>
-                </div>
-
-                <div class="device-card receiver-card">
-                  <div class="device-top"><span class="device-label">المستلم</span><span class="device-signal waiting" id="receiverSignal">○ في الانتظار</span></div>
-                  <div class="device-visual laptop-visual"><div class="laptop-screen"><span class="screen-grid"></span><span class="screen-file">↓</span></div><span class="laptop-base"></span></div>
-                  <strong>جهاز أحمد</strong><small>Android · متصل الآن</small>
-                </div>
-              </div>
-              <div class="route-footer"><div class="secure-note"><span class="lock-icon">⌑</span><span>النقل مشفّر ولا يبدأ بدون موافقة المستلم</span></div><button class="primary-button" id="startTransfer"><span class="button-pulse"></span>بدء النقل</button></div>
-            </article>
-          </div>
-
-          <aside class="side-column">
-            <article class="panel live-panel">
-              <div class="panel-heading"><div><span class="section-kicker">LIVE / الآن</span><h2>حالة النقل</h2></div><span class="live-badge"><i></i> مباشر</span></div>
-              <div class="progress-wrap">
-                <svg class="progress-ring" viewBox="0 0 160 160" aria-label="نسبة النقل">
-                  <circle class="ring-track" cx="80" cy="80" r="63"></circle>
-                  <circle class="ring-value" id="progressRing" cx="80" cy="80" r="63"></circle>
-                </svg>
-                <div class="progress-center"><strong id="progressValue">0<span>%</span></strong><small id="progressState">لم يبدأ</small></div>
-              </div>
-              <div class="transfer-status"><span class="state-dot" id="stateDot"></span><strong id="transferState">في انتظار البدء</strong><span class="state-chip" id="stateChip">جاهز</span></div>
-              <div class="metric-grid">
-                <div class="metric"><span>السرعة</span><strong id="speedValue">—</strong></div><div class="metric"><span>المنقول</span><strong id="movedValue">0 MB</strong></div><div class="metric"><span>المتبقي</span><strong id="leftValue">248 MB</strong></div><div class="metric"><span>الوقت</span><strong id="timeValue">—</strong></div>
-              </div>
-            </article>
-
-            <article class="panel activity-panel" id="activity">
-              <div class="panel-heading"><div><span class="section-kicker">03 / السجل</span><h2>آخر النشاط</h2></div><button class="text-button" id="clearLog">مسح السجل</button></div>
-              <div class="activity-list" id="activityList">
-                <div class="activity-item"><span class="activity-icon purple">↗</span><div><strong>تم إنشاء جلسة جديدة</strong><small>منذ لحظات · AF-2048</small></div><span class="activity-time">الآن</span></div>
-                <div class="activity-item"><span class="activity-icon cyan">⌁</span><div><strong>جهاز أحمد متصل</strong><small>اتصال مشفّر جاهز</small></div><span class="activity-time">الآن</span></div>
-              </div>
-            </article>
-
-            <div class="mini-tip"><span class="tip-icon">✦</span><div><strong>نصيحة سريعة</strong><p>يمكنك استكمال النقل من نفس المكان إذا انقطع الاتصال.</p></div><button aria-label="إغلاق النصيحة" id="closeTip">×</button></div>
-          </aside>
-        </section>
-      </main>
-      <footer class="footer"><span>AFNOVA / 2026</span><span>Send. Fast. Simple.</span><span class="footer-status"><i></i> كل الأنظمة تعمل</span></footer>
-    </div>
-    <div class="toast" id="toast" role="status" aria-live="polite"><span class="toast-icon">✦</span><span id="toastMessage">تم تحديث الحالة</span></div>
-    <script src="app.js"></script>
-  </body>
+      <section class="activity-strip card"><div class="activity-title"><span class="activity-icon">✦</span><div><b>آخر حركة</b><small id="activityText">الجلسة جاهزة لإرسال ملفك</small></div></div><div class="activity-steps"><span class="done">اختيار</span><i>→</i><span id="activityStep">انتظار القبول</span><i>→</i><span>نقل</span><i>→</i><span>تم</span></div><button class="clear-button" id="clearActivity">مسح</button></section>
+    </main>
+    <footer><span>AFNOVA / 2026</span><span>Send. Fast. Simple.</span><span><i></i> اتصال مشفّر</span></footer>
+  </div>
+  <div class="toast" id="toast"><span>✦</span><b id="toastText">تم تحديث الحالة</b></div>
+  <script src="app.js"></script>
+</body>
 </html>
