@@ -18,7 +18,7 @@
 
 </div>
 
----
+<p align="center"><img src="assets/afnova_divider.svg" width="100%" alt="" /></p>
 
 ## Overview · نظرة عامة
 
@@ -57,7 +57,7 @@
   </tr>
 </table>
 
----
+<p align="center"><img src="assets/afnova_divider.svg" width="100%" alt="" /></p>
 
 ## How It Works · كيف يعمل التطبيق؟
 
@@ -70,7 +70,7 @@
 3. **Receiver Approval (`موافقة المستلم`)** — Receiver inspects the incoming request details and explicitly taps **Accept** or **Reject**.
 4. **Live Stream &amp; Save (`النقل والحفظ`)** — Real bytes stream in 64 KB chunks with live progress ring, 5-bar speed equalizer, and Pause/Resume sync, saving straight to **`Downloads / AFNOVA`**.
 
----
+<p align="center"><img src="assets/afnova_divider.svg" width="100%" alt="" /></p>
 
 ## Project Structure · هيكل المشروع
 
@@ -159,7 +159,7 @@ wss://<your-service-name>.onrender.com/ws
 
 </details>
 
----
+<p align="center"><img src="assets/afnova_divider.svg" width="100%" alt="" /></p>
 
 <div align="center">
   <sub>Built with Flutter, Dart &amp; Docker by <strong>Afnnabdo101</strong> · <code>Share • Connect • Together</code></sub>
