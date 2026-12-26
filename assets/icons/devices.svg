@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="devices-title devices-desc" fill="none" stroke="#5EE4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-  <title id="devices-title">Devices</title>
-  <desc id="devices-desc">A desktop screen beside a mobile phone.</desc>
-  <path d="M13 16H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h15a1 1 0 0 1 1 1v3M7 20h6m-3-4v4"/>
-  <rect x="15" y="10" width="6" height="11" rx="1.5"/>
-  <path d="M17.5 18.5h1"/>
-</svg>

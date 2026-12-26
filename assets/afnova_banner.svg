@@ -1,0 +1,362 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" width="100%" height="420" role="img" aria-label="AFNOVA - Lightweight Android File Transfer via Relay">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#070B16"/>
+      <stop offset="50%" stop-color="#0B1026"/>
+      <stop offset="100%" stop-color="#0D1330"/>
+    </linearGradient>
+
+    <radialGradient id="glowCyan" cx="18%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowPurple" cx="50%" cy="60%" r="34%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="glowOrange" cx="82%" cy="62%" r="36%">
+      <stop offset="0%" stop-color="#F4A261" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#F4A261" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="48%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+
+    <linearGradient id="senderGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+
+    <linearGradient id="receiverGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F4A261"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+
+    <linearGradient id="hubRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#2DD4BF"/>
+    </linearGradient>
+
+    <linearGradient id="streamLeft" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.15"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#A78BFA" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <linearGradient id="streamRight" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#A78BFA" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#F4A261" stop-opacity="0.9"/>
+    </linearGradient>
+
+    <linearGradient id="phoneFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#141D3D" stop-opacity="0.96"/>
+      <stop offset="100%" stop-color="#0B1026" stop-opacity="0.96"/>
+    </linearGradient>
+
+    <filter id="neonGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="9" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <pattern id="cyberGrid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#38BDF8" stroke-opacity="0.06" stroke-width="1"/>
+    </pattern>
+
+    <style><![CDATA[
+      .title-text {
+        font-family: 'Space Grotesk', 'Segoe UI', 'Inter', system-ui, sans-serif;
+        font-size: 56px;
+        font-weight: 800;
+        letter-spacing: 11px;
+      }
+      .subtitle-en {
+        font-family: 'Space Grotesk', 'Segoe UI', 'Inter', system-ui, sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 4px;
+        fill: #94A3B8;
+      }
+      .subtitle-ar {
+        font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+        font-size: 16px;
+        font-weight: 600;
+        fill: #CBD5E1;
+      }
+      .label-mono {
+        font-family: 'Space Grotesk', 'Segoe UI', system-ui, sans-serif;
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 2px;
+      }
+      .label-ar {
+        font-family: 'Cairo', 'IBM Plex Sans Arabic', 'Segoe UI', Tahoma, sans-serif;
+        font-size: 11.5px;
+        font-weight: 600;
+      }
+      .spin-cw {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinCW 18s linear infinite;
+      }
+      .spin-ccw {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinCCW 12s linear infinite;
+      }
+      .orbit-fast {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: spinCW 7s linear infinite;
+      }
+      .pulse-ring-1 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulseWave 3.2s ease-out infinite;
+      }
+      .pulse-ring-2 {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: pulseWave 3.2s ease-out 1.6s infinite;
+      }
+      .float-left {
+        animation: floatY 4.4s ease-in-out infinite;
+      }
+      .float-right {
+        animation: floatY 4.4s ease-in-out 1.2s infinite;
+      }
+      .dash-flow {
+        stroke-dasharray: 10 10;
+        animation: dashMove 1.4s linear infinite;
+      }
+      .pkt-left-1 { animation: travelLeft 2.4s linear infinite; }
+      .pkt-left-2 { animation: travelLeft 2.4s linear 0.8s infinite; }
+      .pkt-left-3 { animation: travelLeft 2.4s linear 1.6s infinite; }
+      .pkt-right-1 { animation: travelRight 2.4s linear 0.3s infinite; }
+      .pkt-right-2 { animation: travelRight 2.4s linear 1.1s infinite; }
+      .pkt-right-3 { animation: travelRight 2.4s linear 1.9s infinite; }
+      .twinkle-a { animation: twinkle 3.1s ease-in-out infinite; }
+      .twinkle-b { animation: twinkle 4.2s ease-in-out 1.1s infinite; }
+      .twinkle-c { animation: twinkle 2.7s ease-in-out 0.6s infinite; }
+      .core-breathe {
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: coreBreathe 2.8s ease-in-out infinite;
+      }
+
+      @keyframes spinCW {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spinCCW {
+        from { transform: rotate(360deg); }
+        to { transform: rotate(0deg); }
+      }
+      @keyframes pulseWave {
+        0% { transform: scale(0.72); opacity: 0.72; }
+        100% { transform: scale(1.62); opacity: 0; }
+      }
+      @keyframes floatY {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-7px); }
+      }
+      @keyframes dashMove {
+        from { stroke-dashoffset: 40; }
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes travelLeft {
+        0% { transform: translateX(0px); opacity: 0; }
+        12% { opacity: 1; }
+        88% { opacity: 1; }
+        100% { transform: translateX(266px); opacity: 0; }
+      }
+      @keyframes travelRight {
+        0% { transform: translateX(0px); opacity: 0; }
+        12% { opacity: 1; }
+        88% { opacity: 1; }
+        100% { transform: translateX(266px); opacity: 0; }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.25; }
+        50% { opacity: 0.95; }
+      }
+      @keyframes coreBreathe {
+        0%, 100% { transform: scale(1); opacity: 0.92; }
+        50% { transform: scale(1.06); opacity: 1; }
+      }
+    ]]></style>
+  </defs>
+
+  <!-- Deep Cosmic Navy Background -->
+  <rect x="0" y="0" width="1200" height="420" rx="22" fill="url(#bgGrad)"/>
+  <rect x="0" y="0" width="1200" height="420" rx="22" fill="url(#cyberGrid)"/>
+
+  <!-- Aurora Ambient Glows -->
+  <rect x="0" y="0" width="1200" height="420" rx="22" fill="url(#glowCyan)"/>
+  <rect x="0" y="0" width="1200" height="420" rx="22" fill="url(#glowPurple)"/>
+  <rect x="0" y="0" width="1200" height="420" rx="22" fill="url(#glowOrange)"/>
+
+  <!-- Subtle Constellation Network -->
+  <g stroke="#64748B" stroke-opacity="0.22" stroke-width="1">
+    <line x1="88" y1="68" x2="176" y2="112"/>
+    <line x1="176" y1="112" x2="294" y2="62"/>
+    <line x1="906" y1="62" x2="1018" y2="108"/>
+    <line x1="1018" y1="108" x2="1116" y2="70"/>
+    <line x1="94" y1="358" x2="210" y2="386"/>
+    <line x1="990" y1="382" x2="1104" y2="348"/>
+  </g>
+  <g>
+    <circle class="twinkle-a" cx="88" cy="68" r="2.2" fill="#38BDF8"/>
+    <circle class="twinkle-b" cx="176" cy="112" r="1.8" fill="#2DD4BF"/>
+    <circle class="twinkle-c" cx="294" cy="62" r="2" fill="#A78BFA"/>
+    <circle class="twinkle-b" cx="906" cy="62" r="2" fill="#A78BFA"/>
+    <circle class="twinkle-a" cx="1018" cy="108" r="2.2" fill="#38BDF8"/>
+    <circle class="twinkle-c" cx="1116" cy="70" r="1.8" fill="#F4A261"/>
+    <circle class="twinkle-c" cx="94" cy="358" r="2" fill="#2DD4BF"/>
+    <circle class="twinkle-a" cx="210" cy="386" r="1.6" fill="#38BDF8"/>
+    <circle class="twinkle-b" cx="990" cy="382" r="1.8" fill="#A78BFA"/>
+    <circle class="twinkle-a" cx="1104" cy="348" r="2.2" fill="#F4A261"/>
+  </g>
+
+  <!-- Crisp Cyber Frame & Corner Accents -->
+  <rect x="1" y="1" width="1198" height="418" rx="22" fill="none" stroke="#FFFFFF" stroke-opacity="0.11" stroke-width="1"/>
+  <path d="M 22 44 L 22 22 L 44 22" fill="none" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 1156 22 L 1178 22 L 1178 44" fill="none" stroke="#A78BFA" stroke-opacity="0.65" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 22 376 L 22 398 L 44 398" fill="none" stroke="#2DD4BF" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 1156 398 L 1178 398 L 1178 376" fill="none" stroke="#F4A261" stroke-opacity="0.55" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Top Brand Header -->
+  <text x="600" y="76" text-anchor="middle" fill="url(#titleGrad)" filter="url(#neonGlow)" class="title-text">AFNOVA</text>
+  <text x="600" y="106" text-anchor="middle" class="subtitle-en">LIGHTWEIGHT ANDROID FILE TRANSFER VIA RELAY</text>
+  <text x="600" y="136" text-anchor="middle" class="subtitle-ar" direction="rtl">تطبيق نقل الملفات السريع والآمن بين أجهزة أندرويد عبر الإنترنت</text>
+
+  <!-- Horizontal Streaming Conduits (Sender -> Relay -> Receiver) -->
+  <g>
+    <!-- Static ambient rails -->
+    <line x1="252" y1="264" x2="518" y2="264" stroke="#38BDF8" stroke-opacity="0.18" stroke-width="6" stroke-linecap="round"/>
+    <line x1="682" y1="264" x2="948" y2="264" stroke="#A78BFA" stroke-opacity="0.18" stroke-width="6" stroke-linecap="round"/>
+    <!-- Animated neon dashed streams -->
+    <line class="dash-flow" x1="252" y1="264" x2="518" y2="264" stroke="url(#streamLeft)" stroke-width="2.5" stroke-linecap="round"/>
+    <line class="dash-flow" x1="682" y1="264" x2="948" y2="264" stroke="url(#streamRight)" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Subtle conduit captions -->
+    <rect x="330" y="232" width="110" height="20" rx="10" fill="#0B1026" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="385" y="245.5" text-anchor="middle" fill="#38BDF8" class="label-mono" style="font-size:8.5px;letter-spacing:1.2px;">WS · 64 KB</text>
+
+    <rect x="756" y="232" width="118" height="20" rx="10" fill="#0B1026" stroke="#2DD4BF" stroke-opacity="0.45" stroke-width="1"/>
+    <text x="815" y="245.5" text-anchor="middle" fill="#2DD4BF" class="label-mono" style="font-size:8.5px;letter-spacing:1.2px;">APPROVED</text>
+
+    <!-- Moving Data Packets Left -> Center -->
+    <g transform="translate(252, 264)" filter="url(#neonGlow)">
+      <rect class="pkt-left-1" x="-8" y="-4" width="16" height="8" rx="4" fill="#38BDF8"/>
+      <rect class="pkt-left-2" x="-6" y="-3.5" width="12" height="7" rx="3.5" fill="#2DD4BF"/>
+      <circle class="pkt-left-3" cx="0" cy="0" r="4.2" fill="#A78BFA"/>
+    </g>
+
+    <!-- Moving Data Packets Center -> Right -->
+    <g transform="translate(682, 264)" filter="url(#neonGlow)">
+      <rect class="pkt-right-1" x="-8" y="-4" width="16" height="8" rx="4" fill="#A78BFA"/>
+      <rect class="pkt-right-2" x="-6" y="-3.5" width="12" height="7" rx="3.5" fill="#34D399"/>
+      <circle class="pkt-right-3" cx="0" cy="0" r="4.2" fill="#F4A261"/>
+    </g>
+  </g>
+
+  <!-- Centerpiece: AFNOVA RELAY SERVER Orbital Hub -->
+  <g transform="translate(600, 264)">
+    <!-- Expanding pulse waves -->
+    <circle class="pulse-ring-1" cx="0" cy="0" r="56" fill="none" stroke="#A78BFA" stroke-opacity="0.65" stroke-width="1.6"/>
+    <circle class="pulse-ring-2" cx="0" cy="0" r="56" fill="none" stroke="#2DD4BF" stroke-opacity="0.6" stroke-width="1.6"/>
+
+    <!-- Outer counter-rotating neon rings -->
+    <circle class="spin-cw" cx="0" cy="0" r="82" fill="none" stroke="url(#hubRingGrad)" stroke-width="2" stroke-dasharray="18 10 6 10" stroke-linecap="round"/>
+    <circle class="spin-ccw" cx="0" cy="0" r="68" fill="none" stroke="#38BDF8" stroke-opacity="0.62" stroke-width="1.4" stroke-dasharray="34 14" stroke-linecap="round"/>
+
+    <!-- Orbiting luminous particles -->
+    <g class="orbit-fast">
+      <circle cx="0" cy="-82" r="4" fill="#38BDF8" filter="url(#neonGlow)"/>
+      <circle cx="82" cy="0" r="3.4" fill="#2DD4BF" filter="url(#neonGlow)"/>
+      <circle cx="-58" cy="58" r="3.4" fill="#A78BFA" filter="url(#neonGlow)"/>
+    </g>
+
+    <!-- Core glass hub disc -->
+    <g class="core-breathe">
+      <circle cx="0" cy="0" r="50" fill="#101835" stroke="url(#hubRingGrad)" stroke-width="2.2" filter="url(#softGlow)"/>
+      <!-- Server rack glyph -->
+      <rect x="-20" y="-19" width="40" height="10" rx="3.5" fill="#1E293B" stroke="#38BDF8" stroke-width="1.3"/>
+      <circle cx="-12" cy="-14" r="1.8" fill="#2DD4BF"/>
+      <line x1="-5" y1="-14" x2="12" y2="-14" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+
+      <rect x="-20" y="-5" width="40" height="10" rx="3.5" fill="#1E293B" stroke="#A78BFA" stroke-width="1.3"/>
+      <circle cx="-12" cy="0" r="1.8" fill="#A78BFA"/>
+      <line x1="-5" y1="0" x2="12" y2="0" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+
+      <rect x="-20" y="9" width="40" height="10" rx="3.5" fill="#1E293B" stroke="#2DD4BF" stroke-width="1.3"/>
+      <circle cx="-12" cy="14" r="1.8" fill="#34D399"/>
+      <line x1="-5" y1="14" x2="12" y2="14" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round"/>
+    </g>
+
+    <!-- Hub Label Pill -->
+    <rect x="-92" y="96" width="184" height="24" rx="12" fill="#0B1026" stroke="#A78BFA" stroke-opacity="0.55" stroke-width="1"/>
+    <text x="0" y="111.5" text-anchor="middle" fill="#E2E8F0" class="label-mono" style="font-size:9.5px;">AFNOVA RELAY SERVER</text>
+    <text x="0" y="136" text-anchor="middle" fill="#94A3B8" class="label-mono" style="font-size:8.5px;letter-spacing:1.4px;">DART · DOCKER · WSS://</text>
+  </g>
+
+  <!-- Left Smartphone: Sender Android -->
+  <g transform="translate(152, 186)" class="float-left">
+    <rect x="0" y="0" width="94" height="156" rx="18" fill="url(#phoneFill)" stroke="url(#senderGrad)" stroke-width="2" filter="url(#neonGlow)"/>
+    <!-- Speaker notch -->
+    <rect x="33" y="9" width="28" height="3.5" rx="2" fill="#334155"/>
+    <!-- Screen area -->
+    <rect x="9" y="19" width="76" height="118" rx="10" fill="#0A1128" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- Upload circle -->
+    <circle cx="47" cy="54" r="17" fill="#38BDF8" fill-opacity="0.16" stroke="#38BDF8" stroke-width="1.4"/>
+    <path d="M 47 62 L 47 46 M 40 52 L 47 45 L 54 52" fill="none" stroke="#2DD4BF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- File bars -->
+    <rect x="20" y="84" width="54" height="7" rx="3.5" fill="#38BDF8" fill-opacity="0.72"/>
+    <rect x="20" y="97" width="42" height="6" rx="3" fill="#2DD4BF" fill-opacity="0.45"/>
+    <rect x="20" y="109" width="48" height="6" rx="3" fill="#A78BFA" fill-opacity="0.38"/>
+    <!-- Home bar -->
+    <rect x="34" y="144" width="26" height="3" rx="1.5" fill="#38BDF8" fill-opacity="0.5"/>
+    <!-- Caption pill -->
+    <text x="47" y="178" text-anchor="middle" fill="#38BDF8" class="label-mono">SENDER</text>
+    <text x="47" y="196" text-anchor="middle" fill="#94A3B8" class="label-ar">الجوال المرسل</text>
+  </g>
+
+  <!-- Right Smartphone: Receiver Android -->
+  <g transform="translate(954, 186)" class="float-right">
+    <rect x="0" y="0" width="94" height="156" rx="18" fill="url(#phoneFill)" stroke="url(#receiverGrad)" stroke-width="2" filter="url(#neonGlow)"/>
+    <!-- Speaker notch -->
+    <rect x="33" y="9" width="28" height="3.5" rx="2" fill="#334155"/>
+    <!-- Screen area -->
+    <rect x="9" y="19" width="76" height="118" rx="10" fill="#0A1128" stroke="#F4A261" stroke-opacity="0.22" stroke-width="1"/>
+    <!-- Approval shield checkmark -->
+    <circle cx="47" cy="54" r="17" fill="#34D399" fill-opacity="0.16" stroke="#2DD4BF" stroke-width="1.4"/>
+    <path d="M 39 54 L 44.5 59.5 L 55 48.5" fill="none" stroke="#34D399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Download progress bars -->
+    <rect x="20" y="84" width="54" height="7" rx="3.5" fill="#F4A261" fill-opacity="0.82"/>
+    <rect x="20" y="97" width="46" height="6" rx="3" fill="#2DD4BF" fill-opacity="0.58"/>
+    <rect x="20" y="109" width="54" height="6" rx="3" fill="#34D399" fill-opacity="0.45"/>
+    <!-- Home bar -->
+    <rect x="34" y="144" width="26" height="3" rx="1.5" fill="#F4A261" fill-opacity="0.55"/>
+    <!-- Caption pill -->
+    <text x="47" y="178" text-anchor="middle" fill="#F4A261" class="label-mono">RECEIVER</text>
+    <text x="47" y="196" text-anchor="middle" fill="#94A3B8" class="label-ar">الجوال المستقبل</text>
+  </g>
+</svg>

@@ -1,142 +1,166 @@
 <div align="center">
 
-<a href="https://afnnabdo101.github.io/AFNOVA/">
-  <img src="./assets/afnova-banner.gif" width="1100" alt="AFNOVA — ملفاتك في حركة؛ غلاف متحرك لنموذج الواجهة" />
-</a>
+<img src="assets/afnova_banner.svg" alt="AFNOVA — Lightweight Android File Transfer via Relay" width="100%" />
 
-# AFNOVA
+<br />
 
-### من جهازك، إلى وجهتها.
+<p>
+  <img src="https://img.shields.io/badge/Flutter-Android-02569B?style=for-the-badge&logo=flutter&logoColor=38BDF8" alt="Flutter Android" />
+  <img src="https://img.shields.io/badge/Dart-Pure%20Relay-0175C2?style=for-the-badge&logo=dart&logoColor=2DD4BF" alt="Dart Relay" />
+  <img src="https://img.shields.io/badge/Android-MediaStore-3DDC84?style=for-the-badge&logo=android&logoColor=0B1026" alt="Android" />
+  <img src="https://img.shields.io/badge/WebSocket-ws%20%7C%20wss-A78BFA?style=for-the-badge" alt="WebSocket Relay" />
+  <img src="https://img.shields.io/badge/Docker-Scratch%20Image-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+  <img src="https://img.shields.io/badge/AR%20%7C%20EN-RTL%20%26%20LTR-2DD4BF?style=for-the-badge" alt="Bilingual AR/EN" />
+  <img src="https://img.shields.io/badge/Themes-Dark%20%26%20Light-F4A261?style=for-the-badge" alt="Dark and Light Themes" />
+</p>
 
-نموذج عربي تفاعلي يوضح رحلة الملف، من الاختيار إلى القبول والتقدم والاكتمال.
-
-[![الحالة: نموذج واجهة](https://img.shields.io/badge/STATUS-UI_PROTOTYPE-D0FF63?style=flat-square&labelColor=080F26)](./docs/ROADMAP.md)
-[![واجهة عربية RTL](https://img.shields.io/badge/UI-ARABIC_RTL-5EE4FF?style=flat-square&labelColor=080F26)](./prototype/)
-[![حركة وتفاعل](https://img.shields.io/badge/EXPERIENCE-INTERACTIVE-AD8BFF?style=flat-square&labelColor=080F26)](https://afnnabdo101.github.io/AFNOVA/)
-[![منصة Android مخططة](https://img.shields.io/badge/ANDROID-PLANNED-FF9B45?style=flat-square&labelColor=080F26)](./app/)
-
-<a href="https://afnnabdo101.github.io/AFNOVA/"><img src="./assets/buttons/demo.svg" width="220" alt="جرّب الواجهة التفاعلية" /></a>
-&nbsp;
-<a href="./docs/ROADMAP.md"><img src="./assets/buttons/roadmap.svg" width="220" alt="افتح خارطة التطوير" /></a>
-
-[المزايا](#features) · [الواجهة](#preview) · [التشغيل](#run) · [الهوية](#identity) · [البنية التقنية](#architecture)
+<h3><code>Share • Connect • Together</code></h3>
 
 </div>
 
-> [!IMPORTANT]
-> النسخة الحالية **تحاكي النقل فقط**. لا ترفع الملفات ولا ترسلها، ولا تنشئ اتصال WebRTC. الأجهزة والقبول والسرعة تجريبية؛ تطبيق أندرويد والنقل الحقيقي ضمن مراحل التطوير القادمة.
+---
 
-<a id="features"></a>
+## Overview · نظرة عامة
 
-## <img src="./assets/icons/motion.svg" width="26" alt="" /> حركة توضّح كل خطوة
+**AFNOVA** is a lightweight **Android-to-Android file transfer** application built with **Flutter & Dart**. It transfers real files between two Android phones over local Wi-Fi (`ws://`) or the Internet (`wss://`) through a standalone **pure-Dart WebSocket relay server** — with **mandatory receiver approval** before any bytes are streamed and **zero files stored on the server**.
 
-اختر ملفًا بالنقر أو السحب والإفلات، وحدّد وجهة تجريبية، ثم جرّب القبول أو الرفض. تبدأ الحزم والمدارات بالحركة بعد القبول، وتتوقف عند الإيقاف المؤقت. يمكنك المتابعة من نفس النقطة أو الإلغاء أو إعادة الضبط.
+**أفنوفا (AFNOVA)** هو تطبيق خفيف لنقل الملفات بين أجهزة أندرويد مبني بـ **Flutter و Dart**، يتيح إرسال واستقبال الملفات الحقيقية عبر الشبكة المحلية (`ws://`) أو الإنترنت (`wss://`) من خلال **خادم ربط (Relay Server) مستقل بلغة Dart**، مع **موافقة إلزامية من المستلم** قبل بدء النقل و**عدم تخزين أي ملفات على الخادم**.
 
-يظهر التقدم والحجم والوقت مع سجل للنشاط وتنبيهات للحالات. تتجاوب الواجهة مع الجوال والكمبيوتر، وتدعم لوحة المفاتيح وتفضيل تقليل الحركة. الملف يبقى على جهازك خلال التجربة.
+---
 
-[![مسار محاكاة الملف المتحرك](./assets/afnova-data-flow.gif)](https://afnnabdo101.github.io/AFNOVA/)
+## Key Features · المميزات الأساسية
 
-اضغط الرسم أو زر **جرّب الواجهة** للتفاعل الفعلي مع النموذج. الصور المتحركة داخل README للعرض فقط؛ لا تشغّل أزرار التطبيق. [نسخة ثابتة من الرسم](./assets/afnova-data-flow-static.png).
+<table width="100%">
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🛡️ Approval-First Pairing<br /><sub>موافقة المستلم أولًا</sub></h3>
+      <p>Every transfer uses a temporary <strong>6-character pairing code</strong> (5-minute auto-expiry). The receiver sees the sender's device name, pairing code, file count, and total size before tapping <strong>Accept</strong> or <strong>Reject</strong>.</p>
+      <p dir="rtl">يعتمد كل نقل على <strong>رمز إقران مؤقت من 6 خانات</strong> (ينتهي تلقائيًا خلال 5 دقائق). يراجع المستلم اسم جهاز المرسل وعدد الملفات والحجم الإجمالي قبل <strong>الموافقة</strong> أو <strong>الرفض</strong>.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>⚡ 64 KB Chunked Streaming<br /><sub>بث مجزّأ وخفيف على الذاكرة</sub></h3>
+      <p>Files stream through native Android <code>MethodChannel</code> handles in <strong>64 KB chunks</strong> directly into <strong><code>Downloads / AFNOVA</code></strong> via <code>MediaStore</code> (no broad storage permissions) with live speed, ETA, <strong>Pause/Resume</strong>, and clean partial-file discard on cancel.</p>
+      <p dir="rtl">تُبث الملفات عبر قنوات أندرويد الأصلية على دفعات بحجم <strong>64 كيلوبايت</strong> مباشرة إلى <strong><code>Downloads / AFNOVA</code></strong> عبر <code>MediaStore</code>، مع سرعة النقل المباشرة و<strong>الإيقاف المؤقت/الاستئناف</strong> وحذف الملفات الجزئية عند الإلغاء.</p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🌐 Zero-Storage Dart Relay<br /><sub>خادم ربط بدون تخزين ملفات</sub></h3>
+      <p>Standalone <code>dart:io</code> WebSocket relay (<code>server/afnova_relay.dart</code>) with <strong>20-second keep-alive pings</strong>, <code>/health</code> endpoint, and a tiny multi-stage <code>FROM scratch</code> Docker image ready for cloud hosts like Render.</p>
+      <p dir="rtl">خادم ربط مستقل بلغة Dart بدون مكتبات خارجية، يمرّر البيانات في الذاكرة فقط مع نبضات بقاء كل <strong>20 ثانية</strong> ونقطة فحص <code>/health</code> وصورة Docker خفيفة جاهزة للنشر على Render.</p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🎨 Bilingual Aurora UI<br /><sub>واجهة عربية/إنجليزية ووضعان</sub></h3>
+      <p>Zero-blur <strong>Lightweight Glassmorphism Aurora</strong> design with instant switching between <strong>Arabic (RTL)</strong> &amp; <strong>English (LTR)</strong> and <strong>Dark (<code>#0B1026</code>)</strong> &amp; <strong>Light (<code>#F8FAFC</code>)</strong> themes, plus persistent local transfer history (All / Sent / Received).</p>
+      <p dir="rtl">تصميم زجاجي خفيف وسريع مع تبديل فوري بين <strong>العربية (RTL)</strong> و<strong>الإنجليزية (LTR)</strong> والوضعين <strong>الداكن</strong> و<strong>الفاتح</strong>، مع سجل نقل محلي محفوظ (الكل / المُرسل / المُستلم).</p>
+    </td>
+  </tr>
+</table>
 
-<a id="preview"></a>
+---
 
-## <img src="./assets/icons/devices.svg" width="26" alt="" /> الواجهة على الكمبيوتر والجوال
+## How It Works · كيف يعمل التطبيق؟
 
-[![واجهة AFNOVA على الكمبيوتر](./assets/afnova-desktop.png)](https://afnnabdo101.github.io/AFNOVA/)
+<div align="center">
+  <img src="assets/afnova_flow.svg" alt="AFNOVA Transfer Flow Diagram" width="100%" />
+</div>
 
-<details>
-<summary>افتح معاينة الجوال</summary>
+1. **Select Files (`اختيار الملفات`)** — Pick one or multiple real files using Android's built-in Storage Access Framework (`ACTION_OPEN_DOCUMENT`) with category filter chips.
+2. **Connect Device (`الاتصال بالجهاز الآخر`)** — Sender receives a 6-character pairing code; Receiver enters it. Both devices can configure either a local Wi-Fi `ws://` or cloud `wss://` relay URL in **Server Settings**.
+3. **Receiver Approval (`موافقة المستلم`)** — Receiver inspects the incoming request details and explicitly taps **Accept** or **Reject**.
+4. **Live Stream &amp; Save (`النقل والحفظ`)** — Real bytes stream in 64 KB chunks with live progress ring, 5-bar speed equalizer, and Pause/Resume sync, saving straight to **`Downloads / AFNOVA`**.
 
-[![واجهة AFNOVA على الجوال](./assets/afnova-mobile.png)](https://afnnabdo101.github.io/AFNOVA/)
+---
 
-</details>
+## Project Structure · هيكل المشروع
 
-<a id="identity"></a>
-
-## <img src="./assets/icons/palette.svg" width="26" alt="" /> هوية واحدة للمشروع
-
-![ألوان AFNOVA المطابقة للواجهة](./assets/afnova-palette.svg)
-
-الكحلي `#080F26` للخلفية، والبرتقالي `#FF9B45` للبدء، والبنفسجي `#AD8BFF` للملف والوجهة، والسماوي `#5EE4FF` للاختيار والمسار، والفسفوري `#D0FF63` للقبول والتقدم والاكتمال. تستخدم الرسومات والأيقونات والشارات نفس الألوان.
-
-<p>
-  <img src="./assets/icons/logo.svg" width="40" alt="شعار AFNOVA" />
-  <img src="./assets/icons/send.svg" width="40" alt="إرسال" />
-  <img src="./assets/icons/file.svg" width="40" alt="ملف" />
-  <img src="./assets/icons/devices.svg" width="40" alt="أجهزة" />
-  <img src="./assets/icons/motion.svg" width="40" alt="حركة" />
-  <img src="./assets/icons/activity.svg" width="40" alt="نشاط" />
-  <img src="./assets/icons/code.svg" width="40" alt="كود" />
-  <img src="./assets/icons/roadmap.svg" width="40" alt="خارطة تطوير" />
-  <img src="./assets/icons/palette.svg" width="40" alt="ألوان" />
-</p>
-
-[ملفات الأيقونات القابلة للتعديل](./assets/icons/) · [قواعد التصميم والحركة](./docs/UI_DIRECTION.md) · [غلاف ثابت دون حركة](./assets/afnova-banner-static.png)
-
-<a id="run"></a>
-
-## <img src="./assets/icons/code.svg" width="26" alt="" /> تشغيل النموذج محليًا
-
-```bash
-git clone https://github.com/Afnnabdo101/AFNOVA.git
-cd AFNOVA
-python3 -m http.server 3000 --directory prototype
-```
-
-افتح `http://localhost:3000`. اضغط **بدء المحاكاة**، ثم اختر القبول أو الرفض في بطاقة الرحلة. **مسح السجل** يمسح النشاط فقط؛ **إعادة الضبط** تنظّف مؤقتات الجلسة وتعيد التقدم إلى الصفر مع الحفاظ على الملف والوجهة.
-
-<details>
-<summary>اختبارات الانحدار</summary>
-
-مع استمرار الخادم، ثبّت Playwright وجهّز Chromium ثم شغّل:
-
-```bash
-python3 -m pip install playwright
-python3 tests/test_prototype.py --url http://127.0.0.1:3000
-```
-
-يمكن تحديد المتصفح باستخدام `--chromium /path/to/chromium`. تغطي الاختبارات حالات القبول والرفض والإيقاف والمتابعة والإلغاء وإعادة الضبط، وتنظيف المؤقتات، وأسماء الملفات الطويلة، ولوحة المفاتيح، وشاشات الجوال، وعدم رفع الملفات. [تفاصيل التشغيل](./prototype/README.md).
-
-</details>
-
-<a id="architecture"></a>
-
-## <img src="./assets/icons/roadmap.svg" width="26" alt="" /> من النموذج إلى التطبيق الحقيقي
-
-الهدف التالي تطبيق Android باستخدام Flutter وDart، مع WebRTC لنقل الملفات. ينسّق خادم الإشارة الجلسات، وتساعد STUN/TURN على الاتصال عند الحاجة. الرسم التالي **خطة تقنية، وليس تنفيذًا موجودًا**.
-
-![البنية التقنية المخططة لـ AFNOVA](./assets/afnova-architecture.gif)
-
-[نسخة ثابتة من البنية](./assets/afnova-architecture-static.png) · [المواصفات](./docs/PRODUCT_SPEC.md) · [خارطة التطوير](./docs/ROADMAP.md) · [المهام](./TODO.md)
-
-<details>
-<summary>بنية ملفات المستودع</summary>
+> This repository hosts the cloud-deployable **Relay Server** (`server/`) alongside the documentation assets. The Flutter Android client architecture currently implemented locally uses **zero third-party runtime packages**:
 
 ```text
 AFNOVA/
-├── prototype/       # واجهة HTML/CSS/JS ومحاكاة فقط
-├── assets/          # غلاف ورسومات GIF/SVG ولقطات وأيقونات
-│   ├── icons/      # أيقونات مستقلة بنفس الهوية
-│   └── buttons/    # صور أزرار روابط README
-├── scripts/        # إعادة إنتاج الرسومات المتحركة
-├── tests/          # اختبارات الانحدار
-├── docs/           # المواصفات والهوية وخارطة التطوير
-├── app/            # مكان تطبيق Flutter المخطط
-└── server/         # مكان خادم الإشارة المخطط
+├── server/                       # Standalone pure-Dart WebSocket relay (deployed to Render)
+│   ├── afnova_relay.dart         # dart:io relay server (/ws, /health, 5-min rooms, 20s ping)
+│   ├── Dockerfile                # Multi-stage AOT build (dart:stable -> FROM scratch)
+│   ├── .dockerignore             # Excludes README.md and test_sender.dart from image
+│   └── README.md                 # Local Wi-Fi & Render Docker deployment guide
+├── assets/
+│   ├── afnova_banner.svg         # Animated cyber-neon hero banner
+│   └── afnova_flow.svg           # Animated transfer flow diagram
+├── .gitignore
+└── README.md
 ```
+
+**Flutter Android Client Architecture (8 Screens, Zero External Packages):**
+- `lib/core/theme/` — Dark (`#0B1026`) & Light (`#F8FAFC`) Aurora palette tokens (no heavy `BackdropFilter` blurs).
+- `lib/core/localization/` — Complete Arabic (RTL) & English (LTR) string catalog.
+- `lib/core/storage/` — Native Android `com.afnova/storage` bridge (local JSON history, server URL, `Downloads / AFNOVA` folder opener).
+- `lib/core/transfer/` — WebSocket client (`dart:io`), JSON protocol, and handle-based chunked `com.afnova/file_io` bridge.
+- `lib/features/` — `home`, `select_files`, `connect_device`, `receiver_approval`, `file_transfer`, `transfer_complete`, `transfer_history`.
+
+---
+
+## Quick Start · التشغيل السريع
+
+### 1. Run the Relay Server Locally (Wi-Fi)
+
+```powershell
+dart run server/afnova_relay.dart
+```
+
+- Health check: `http://localhost:8080/health` → `AFNOVA Relay OK`
+- WebSocket endpoint printed at startup: `ws://<YOUR-PC-IP>:8080/ws`
+
+### 2. Deploy Free on Render (Internet `wss://`)
+
+Create a **New Web Service** on [Render](https://render.com) connected to this repository:
+
+| Setting | Value |
+| :--- | :--- |
+| **Runtime** | `Docker` |
+| **Root Directory** | `server` |
+| **Instance Type** | `Free` |
+| **Health Check Path** | `/health` |
+
+Use the generated service URL in **Server Settings** on both Android phones as:
+
+```text
+wss://<your-service-name>.onrender.com/ws
+```
+
+---
+
+<details>
+<summary><strong>Technical &amp; Protocol Details · التفاصيل التقنية والبروتوكول</strong></summary>
+
+<br />
+
+#### Relay Endpoints (`server/afnova_relay.dart`)
+| Endpoint | Purpose |
+| :--- | :--- |
+| `GET /health` | Returns `200 OK` with `AFNOVA Relay OK` |
+| `WS /ws` (and `/` fallback) | Bidirectional JSON control messages + raw binary chunk pass-through |
+
+#### Control Messages
+- **Pairing:** `register` → `registered` · `join` → `incoming_request` + `receiver_joined`
+- **Approval &amp; Lifecycle:** `accept` · `reject` · `pause` · `resume` · `cancel` · `transfer_complete`
+- **File Boundaries:** `file_start` (`index`, `name`, `sizeBytes`, `mimeType`) → raw binary `List<int>` chunks → `file_end`
+- **Errors:** `invalid_code` · `room_busy` · `peer_disconnected` · `invalid_message`
+
+#### Android Native Channels
+- `com.afnova/file_picker` — Storage Access Framework multi-file picker (`ACTION_OPEN_DOCUMENT`)
+- `com.afnova/storage` — `Downloads / AFNOVA` folder launch, `afnova_history.json`, `afnova_server_url.txt`, device model name
+- `com.afnova/file_io` — Handle-based chunked read/write via `MediaStore.Downloads` (`IS_PENDING = 1 → 0`) on Android 10+
+
+#### Runtime Defaults
+- **Chunk Size:** `65,536` bytes (`64 KB`)
+- **Room TTL:** `5 minutes` (auto-expired and cleaned up)
+- **WebSocket Keep-Alive:** `20 seconds` (`socket.pingInterval`)
+- **Server Port:** `PORT` environment variable (default `8080`, bound to `0.0.0.0`)
 
 </details>
 
-## <img src="./assets/icons/file.svg" width="26" alt="" /> تعديل الرسومات والمساهمة
-
-الأصول محفوظة داخل المستودع، ولا تعتمد على خدمة رسوم خارجية. عدّل ملفات SVG المصدرية ثم أعد توليد GIF باستخدام [سكربت الرسومات](./scripts/render_readme_assets.py). تتوفر نسخ ثابتة لمن يفضّل العرض دون حركة. [دليل الأصول](./assets/README.md).
-
-عند إضافة ميزة، حدّث التوثيق والمهام وسجل التغييرات، وأرفق دليلًا على عملها. لا تحوّل حالة ميزة مخططة إلى مكتملة قبل تنفيذها واختبارها.
+---
 
 <div align="center">
-
-[![AFNOVA — ملفاتك في حركة](https://img.shields.io/badge/AFNOVA-FILES_IN_MOTION-AD8BFF?style=flat-square&labelColor=080F26)](https://afnnabdo101.github.io/AFNOVA/)
-
-[سجل التغييرات](./CHANGELOG.md) · [المستودع](https://github.com/Afnnabdo101/AFNOVA)
-
+  <sub>Built with Flutter, Dart &amp; Docker by <strong>Afnnabdo101</strong> · <code>Share • Connect • Together</code></sub>
 </div>
